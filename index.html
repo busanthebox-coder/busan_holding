@@ -642,7 +642,11 @@
       btn.textContent = '전송 중...';
       btn.disabled    = true;
 
-      try {
+      // 서버가 "다른 접수 처리 중"이면(정비·차감이 잠깐 잠금을 쥔 경우) 같은 requestId로 자동 재시도한다.
+      // 서버는 requestId로 중복을 막으므로 여러 번 보내도 한 건만 저장된다.
+      const BUSY_ERROR = '다른 접수 처리 중입니다. 잠시 후 같은 신청을 다시 확인해주세요.';
+      const BUSY_RETRY_DELAYS_MS = [5000, 10000, 15000];
+      const sendOnce = async () => {
         const res = await fetch(SCRIPT_URL, {
           method:   'POST',
           redirect: 'follow',
@@ -650,10 +654,20 @@
           body:     JSON.stringify(data)
         });
         if (!res.ok) throw new Error('server ' + res.status);
-        const result = await res.json();
+        return res.json();
+      };
+
+      try {
+        let result = await sendOnce();
+        for (let i = 0; i < BUSY_RETRY_DELAYS_MS.length && result?.ok === false && result.error === BUSY_ERROR; i++) {
+          btn.textContent = `접수 대기 중... (${i + 1}/${BUSY_RETRY_DELAYS_MS.length})`;
+          await new Promise(r => setTimeout(r, BUSY_RETRY_DELAYS_MS[i]));
+          btn.textContent = '전송 중...';
+          result = await sendOnce();
+        }
         const publicErrors = new Set([
           '이름과 개인정보 동의를 확인해주세요.',
-          '다른 접수 처리 중입니다. 잠시 후 같은 신청을 다시 확인해주세요.',
+          BUSY_ERROR,
           '신청 가능한 날짜가 아니거나 전날 오후 10시 마감이 지났습니다.',
           '이름과 반을 확인해주세요. 해결되지 않으면 더박스에 문의해주세요.',
           '이미 처리 중이거나 정산된 날짜입니다. 직원에게 문의해주세요.',
