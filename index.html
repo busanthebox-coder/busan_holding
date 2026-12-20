@@ -509,6 +509,11 @@
       box.className = 'quota-box'; box.innerHTML = ''; btn.textContent = SUBMIT_LABEL;
       if (!q) return;
       if (q.loading) { box.className = 'quota-box show'; box.innerHTML = '<div class="quota-sub">남은 홀딩 횟수 확인 중…</div>'; return; }
+      if (q.unlimited) {
+        box.className = 'quota-box show';
+        box.innerHTML = '<div class="quota-title">남은 홀딩 횟수</div><div class="quota-line">홀딩 횟수 제한 없음</div><div class="quota-sub">신청은 일반 홀딩으로 접수됩니다.</div>';
+        return;
+      }
       if (!q.known) {
         box.className = 'quota-box show';
         box.innerHTML = '<div class="quota-title">남은 홀딩 횟수</div><div class="quota-sub">이 이용권의 남은 횟수는 직원이 확인합니다. 신청은 그대로 접수됩니다.</div>';
