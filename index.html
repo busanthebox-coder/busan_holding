@@ -1,402 +1,409 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>홀딩 신청 | TheBox Korean Community Busan</title>
   <meta name="description" content="더박스 부산 수강권 홀딩(수업 일시정지) 신청. 반을 선택하면 신청 가능한 날짜가 자동으로 표시됩니다.">
   <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://busanthebox-coder.github.io/busan_holding/">
-  <link rel="icon" href="/busan_holding/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="홀딩 신청 | TheBox Korean Community Busan">
   <meta property="og:description" content="더박스 부산 수강권 홀딩(수업 일시정지) 신청 페이지입니다.">
   <meta property="og:image" content="https://busanthebox-coder.github.io/koreanlearners/og-image.jpg">
   <meta property="og:url" content="https://busanthebox-coder.github.io/busan_holding/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;700&display=swap"
-    rel="stylesheet">
+  <link rel="canonical" href="https://busanthebox-coder.github.io/busan_holding/">
+  <link rel="icon" href="/busan_holding/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
-    :root {
-      --red:    #C13030;
-      --cream:  #FDF7F0;
-      --dark:   #141010;
-      --off:    #1E1818;
-      --warm:   #F5EBE0;
-      --tan:    #E2D0BC;
-      --muted:  #8A7060;
-      --white:  #FFFFFF;
-      --yellow: #F5C842;
-      --green:  #4CAF6A;
-      --orange: #F07A30;
-    }
+/* 흰 종이 신청서. 인쇄된 글은 검정, 사람이 적은 것은 전부 파란 볼펜, 빨강은 필수 표시·안내·단추에만 쓴다 */
+:root{--ink:#14171f;--sub:#525a6a;--dim:#6b7383;--rule:#868d9b;--hair:#e1e4ea;--pen:#1f45b5;--red:#e31b23;--redh:#c0151c;--mark:#ffe14d;--out:cubic-bezier(.23,1,.32,1);--pad:max(40px,calc(50vw - 580px));--side:280px;--gap:96px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:76px;color-scheme:light}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.65;letter-spacing:-.018em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{touch-action:manipulation}
+strong{font-weight:700}
+main{flex:1;display:flex;flex-direction:column}
+.two{display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gap)}
+.hl{background:linear-gradient(transparent 56%,var(--mark) 56% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.12em}
+.req{color:var(--red)}
+:focus-visible{outline:3px solid #2550d6;outline-offset:5px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+/* 머리 */
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px;padding:0 var(--pad)}
+.logo,.footer-logo{display:flex;gap:.26em;font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo{padding:14px 0}
+.logo-box{color:var(--red)}
+.header-right{font-size:16px;font-weight:600;color:var(--sub)}
+.hold header{position:relative}.hold header:after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:3px;background:var(--ink)}
 
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
-      background: var(--cream);
-      color: var(--dark);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+/* 진행: 선 하나가 네 번에 나눠 이어진다 */
+.progress-wrap{position:sticky;top:0;z-index:5;padding:0 var(--pad);background:#fff}
+.prog-label{font-size:16px;font-weight:700;line-height:24px;padding:4px 0 10px;font-variant-numeric:tabular-nums}
+.prog-steps{display:flex;height:3px;background:#d3d7df}
+.prog-step{flex:1;overflow:hidden}
+.prog-step:after{content:"";display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .24s var(--out)}
+.prog-step.active:after,.prog-step.done:after{transform:none}
+.prog-sep{display:none}
 
-    /* TOPBAR */
-    .topbar { background: var(--red); padding: 10px 0; overflow: hidden; white-space: nowrap; }
-    .topbar-track { display: inline-flex; animation: marquee 22s linear infinite; }
-    .topbar-track span { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; padding: 0 28px; }
-    .topbar-track span.dot { color: rgba(255,255,255,.35); padding: 0 6px; }
-    @keyframes marquee { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+/* 제목 */
+.form-hero{padding:60px var(--pad) 72px}
+.hero-h1{font-size:min(104px,8.5vw);line-height:1.14;letter-spacing:-.062em;font-weight:800;margin-left:-.035em;margin-bottom:52px}
+.hero-en{font-size:.27em;font-weight:600;letter-spacing:.01em;color:var(--sub);margin-left:.5em;white-space:nowrap}
+.hero-tag{font-weight:700;line-height:35px}
+.hero-desc,.booking-note{font-size:21px;line-height:1.68;letter-spacing:-.028em;max-width:31em;text-wrap:pretty}
+.booking-note{margin-top:16px}
+[data-step="2"] .form-hero,[data-step="3"] .form-hero,[data-step="4"] .form-hero,[data-step="done"] .form-hero,[data-step="done"] .rules-wrap{display:none}
 
-    /* HEADER */
-    header {
-      background: var(--cream);
-      border-bottom: 2px solid var(--dark);
-      padding: 0 48px; height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 100;
-    }
-    .logo, .logo:link, .logo:visited, .logo:hover, .logo:active {
-      font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 3px;
-      color: var(--dark) !important; text-decoration: none;
-      display: flex; align-items: center;
-    }
-    .logo-the { color: var(--dark) !important; }
-    .logo-box { color: var(--red) !important; }
-    .logo-badge {
-      width: 34px; height: 34px; background: var(--red); border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 17px; color: #fff; transform: rotate(-4deg);
-      box-shadow: 3px 3px 0 var(--dark); margin-right: 10px;
-    }
-    .header-right { font-size: 13px; font-weight: 700; color: var(--muted); }
+[data-step="2"] .form-container:before,[data-step="3"] .form-container:before,[data-step="4"] .form-container:before{display:none}
 
-    /* HERO */
-    .form-hero {
-      background: var(--dark); padding: 64px 48px 56px;
-      position: relative; overflow: hidden;
-    }
-    .form-hero::before {
-      content: 'HOLDING';
-      font-family: 'Bebas Neue', sans-serif; font-size: 280px; letter-spacing: 4px;
-      color: rgba(255,255,255,.025); position: absolute;
-      top: 50%; left: 50%; transform: translate(-50%,-50%);
-      pointer-events: none; white-space: nowrap;
-    }
-    .form-hero::after {
-      content: ''; position: absolute; top: -80px; right: -80px;
-      width: 400px; height: 400px; background: var(--red);
-      border-radius: 50%; opacity: .07; pointer-events: none;
-    }
-    .hero-inner { position: relative; z-index: 2; max-width: 700px; }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--red); color: #fff; padding: 6px 16px;
-      border-radius: 6px; font-size: 11px; font-weight: 800;
-      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px;
-    }
-    .hero-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--yellow);
-      animation: blink 1.4s ease-in-out infinite;
-    }
-    @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:.2 } }
-    .hero-h1 {
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px,8vw,100px);
-      line-height: .88; letter-spacing: 3px; color: #fff; margin-bottom: 16px;
-    }
-    .hero-h1 .red { color: var(--red); }
-    .hero-ko { font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 300; color: rgba(255,255,255,.5); letter-spacing: 3px; margin-bottom: 24px; }
-    .hero-desc { font-size: 15px; color: rgba(255,255,255,.55); line-height: 1.85; max-width: 580px; }
-    .hero-desc strong { color: rgba(255,255,255,.9); }
+/* 홀딩 규정 */
+.rules-wrap{padding:52px var(--pad) 72px;position:relative}
+.rules-wrap:before,.form-container:before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:var(--ink)}
+.rules-title{font-size:38px;line-height:1.2;letter-spacing:-.05em;font-weight:800}
+.rules-list{list-style:none}
+.rules-list li{max-width:37em;padding-left:1em;text-indent:-1em;color:#2b303b;text-wrap:pretty}
+.rules-list li:before{content:"·";display:inline-block;width:1em;text-indent:0;font-weight:800;color:var(--ink)}
+.rules-list li>*{text-indent:0}
+.rules-list li+li{margin-top:11px}
+.rules-list strong{color:var(--ink)}
+.rules-tickets{margin-top:36px}
+.ticket{display:flex;align-items:center;min-height:62px;border-top:1px solid var(--hair);line-height:1.4}
+.ticket:last-child{border-bottom:1px solid var(--hair)}
+.ticket-count{font-size:24px;font-weight:800;letter-spacing:-.04em;width:70px;font-variant-numeric:tabular-nums}
+.ticket-label{color:var(--sub);margin-left:.45em;width:88px}
+.ticket-hold{font-weight:700;margin-left:auto;white-space:nowrap}
+.bx{display:block;width:calc(var(--n)*19px);height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='14'%3E%3Crect x='.6' y='.6' width='12.8' height='12.8' rx='1.6' fill='none' stroke='%235b6272' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/19px 14px repeat-x}
 
-    /* RULES */
-    .rules-wrap {
-      background: var(--dark); border-top: 1px solid rgba(255,255,255,.06);
-      padding: 32px 48px;
-    }
-    .rules-inner { max-width: 680px; margin: 0 auto; }
-    .rules-title {
-      font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px;
-      color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
-    }
-    .rules-title::before { content: '📋'; font-size: 18px; }
-    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .rules-list li { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.7; padding-left: 18px; position: relative; }
-    .rules-list li::before { content: '·'; position: absolute; left: 0; color: var(--red); font-size: 18px; line-height: 1.3; }
-    .rules-tickets { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
-    .ticket { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 14px 18px; flex: 1; min-width: 140px; }
-    .ticket-count { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--yellow); line-height: 1; margin-bottom: 4px; }
-    .ticket-label { font-size: 12px; color: rgba(255,255,255,.5); font-weight: 600; }
-    .ticket-hold { font-size: 13px; color: var(--green); font-weight: 700; margin-top: 4px; }
+/* 신청서 */
+.form-container{position:relative;flex:1;padding:56px var(--pad) 128px}
+.form-step{display:none}
+.form-step.active{display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gap);align-items:start}
+/* 처음 열 때는 가만히 있고, 단계를 옮길 때만 가는 쪽에서 들어온다 */
+.moved .form-step.active{animation:sheet .22s var(--out)}
+@keyframes sheet{from{opacity:0;transform:translateX(var(--from,0px))}}
+.form-step>*{grid-column:2}
+.form-step>.step-head{grid-column:1;grid-row:1/span 12;position:sticky;top:88px}
+.step-tag{font-weight:700;font-size:17px;line-height:1.5}
+.step-h2{font-size:50px;line-height:1.17;letter-spacing:-.058em;font-weight:800;margin:10px 0 16px -.03em}
+.step-sub{font-size:17px;line-height:1.62;color:var(--sub);max-width:15.5em;text-wrap:pretty}
+.field-group+.field-group{margin-top:48px}
+.half-row{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.field-label{display:block;font-size:28px;line-height:1.36;font-weight:700;letter-spacing:-.045em;text-wrap:pretty}
+.field-label .req{margin-left:.12em}
+.opt{font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--sub);white-space:nowrap;margin-left:.1em}
+.field-hint,.choice-hint{font-size:17px;line-height:1.6;color:var(--sub);margin-top:12px;max-width:36em}
+.form-divider{border:0;height:1px;background:var(--hair);margin:56px 0 50px}
 
-    /* FORM CONTAINER */
-    .form-container { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
+/* 적는 칸: 줄 하나. 누르면 왼쪽부터 검게 이어진다 */
+.ln{position:relative;display:block}
+.ln:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s var(--out);pointer-events:none}
+.ln:focus-within:after{transform:none}
+.field-input,.field-textarea{display:block;width:100%;border:0;border-radius:0;outline:0;background:none;color:var(--pen);caret-color:var(--pen);font-weight:600;font-size:24px;letter-spacing:-.03em;-webkit-appearance:none;appearance:none}
+.field-input{height:62px;line-height:1.3;border-bottom:1px solid var(--rule)}
+.field-textarea{--h:46px;line-height:var(--h);height:calc(var(--h)*var(--r,2) + 8px);padding-top:8px;overflow:hidden;resize:none;font-size:22px;background:repeating-linear-gradient(transparent 0 calc(var(--h) - 1px),var(--rule) calc(var(--h) - 1px) var(--h)) 0 0/100% calc(100% - 8px) no-repeat border-box;margin-top:8px}
+.ln:has(.field-textarea):after{bottom:8px}
+.field-input::placeholder,.field-textarea::placeholder{color:var(--dim);font-weight:400;opacity:1}
+.field-input:-webkit-autofill,.field-input:-webkit-autofill:focus{-webkit-text-fill-color:var(--pen);-webkit-box-shadow:0 0 0 99px #fff inset}
 
-    /* FORM CARD */
-    .form-card {
-      background: var(--white); border: 2px solid var(--dark);
-      border-radius: 16px; box-shadow: 6px 6px 0 var(--dark);
-      padding: 40px 36px 36px; margin-bottom: 24px;
-    }
+/* 고르는 칸: 고르면 볼펜으로 체크한다 */
+.pill-group{display:flex;flex-wrap:wrap;column-gap:56px;margin-top:14px}
+.pill-group.col2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}
+.pill-item{position:relative;--y:28px}
+.pill-item input,.consent-check input,.quota-ack input{position:absolute;opacity:0;width:26px;height:26px;margin:0;pointer-events:none}
+.pill-item input{left:0;top:calc(var(--y) - 13px)}
+.pill-item label,.consent-check,.quota-ack{position:relative;display:block;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pill-item label{padding:13px 10px 13px 42px;font-size:21px;line-height:30px;letter-spacing:-.035em;font-weight:500}
+.pill-item label:before,.consent-check span:before,.quota-ack span:before{content:"";position:absolute;left:0;top:calc(var(--y) - 12px);width:24px;height:24px;border:1.5px solid #5b6272;border-radius:3px;background:#fff}
+.pill-item input[type=radio]+label:before{border-radius:50%}
+.pill-item label:after,.consent-check span:after,.quota-ack span:after{content:"";position:absolute;left:-7px;top:calc(var(--y) - 30px);width:46px;height:46px;background:var(--tk) 0 0/contain no-repeat;opacity:0;-webkit-clip-path:inset(-9% 109% -9% -9%);clip-path:inset(-9% 109% -9% -9%);transition:opacity .12s linear,clip-path 0s .12s,-webkit-clip-path 0s .12s}
+input:checked+label:after,.consent-check input:checked+span:after,.quota-ack input:checked+span:after{opacity:1;-webkit-clip-path:inset(-9%);clip-path:inset(-9%);transition:clip-path .22s cubic-bezier(.5,.1,.3,1),-webkit-clip-path .22s cubic-bezier(.5,.1,.3,1)}
+.pill-item input:checked+label{font-weight:700}
+.pill-item input:focus-visible+label,.consent-check input:focus-visible+span,.quota-ack input:focus-visible+span{outline:3px solid #2550d6;outline-offset:2px;border-radius:4px}
+@media(hover:hover) and (pointer:fine){
+ .pill-item label:not(:active):hover:after,.consent-check:not(:active):hover span:after,.quota-ack:not(:active):hover span:after{opacity:.17;-webkit-clip-path:inset(-9%);clip-path:inset(-9%);transition:opacity .12s linear}
+ .pill-item input:checked+label:hover:after,.consent-check:hover input:checked+span:after,.quota-ack:hover input:checked+span:after{opacity:1}
+ .btn-next:not(:disabled):hover,.success-btn.primary:hover{background:var(--redh)}
+ .btn-back:hover,.success-back:hover,.success-btn.sparkle:hover,.footer-info a:hover{text-decoration-color:currentColor}
+}
+/* 수준은 한 줄 자 위에 */
+.pill-group.scale{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;column-gap:0;position:relative;margin-top:26px}
+.scale:before{content:"";position:absolute;left:12px;right:calc(100%*1.25/5.25 - 12px);top:15px;height:1.5px;background:#5b6272}
+.scale .pill-item{--y:16px}
+.scale .pill-item label{padding:42px 4px 10px 0;margin-right:10px;line-height:1.36}
+/* 다른 답을 골랐을 때만 나오는 칸 */
+.cond-field{margin-top:18px;padding-left:42px;animation:drop .2s var(--out)}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.cond-field .field-label{font-size:21px;line-height:1.5;letter-spacing:-.035em}
 
-    /* STEP HEAD */
-    .step-head { margin-bottom: 36px; }
-    .step-tag {
-      display: inline-block; background: var(--red); color: #fff;
-      font-size: 11px; font-weight: 800; letter-spacing: 2px;
-      text-transform: uppercase; padding: 5px 14px; border-radius: 4px; margin-bottom: 14px;
-    }
-    .step-h2 {
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px,6vw,56px);
-      line-height: .9; letter-spacing: 2px; color: var(--dark); margin-bottom: 10px;
-    }
-    .step-h2 .red { color: var(--red); }
-    .step-sub { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 500; }
+/* 관심 과정: 설명 옆에 영상 */
+.course{display:grid;grid-template-columns:minmax(0,1fr) 292px;grid-template-rows:auto 1fr;column-gap:56px;margin-top:22px}
+.program-guide dt{font-size:22px;font-weight:700;letter-spacing:-.04em;line-height:1.4}
+.program-guide dd{color:#2b303b;margin-top:4px;text-wrap:pretty}
+.program-guide>div+div{margin-top:24px}
+.program-videos{grid-column:2;grid-row:1/3;scroll-margin-top:84px}
+.video-guide-intro{font-size:17px;line-height:1.6;color:#2b303b}
+.video-length-options{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.video-length-button{background:none;border:0;cursor:pointer;font-size:17px;font-weight:600;line-height:28px;padding:9px 0;color:var(--sub);text-decoration:underline #c3c8d2 1.5px;text-underline-offset:6px}
+.video-length-button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration-color:var(--ink);text-decoration-thickness:2.5px}
+.video-status{font-size:17px;font-weight:700;line-height:1.5;margin:6px 0 12px}
+.video-status.ok{position:relative;padding-left:32px;color:var(--pen)}
+.video-status.ok:before{content:"";position:absolute;left:-4px;top:-8px;width:36px;height:36px;background:var(--tk) 0 0/contain no-repeat;animation:draw .24s cubic-bezier(.5,.1,.3,1)}
+@keyframes draw{from{-webkit-clip-path:inset(-9% 109% -9% -9%);clip-path:inset(-9% 109% -9% -9%)}to{-webkit-clip-path:inset(-9%);clip-path:inset(-9%)}}
+.program-videos .field-error{margin:-4px 0 14px}
+.program-video{display:block;width:100%;height:auto;background:#eceef2}
+.video-error{color:var(--red);font-weight:600;font-size:17px;margin-top:10px}
+[hidden]{display:none!important}
+.pick{margin-top:30px;padding-top:20px;border-top:1px solid var(--hair)}
+.pill-group.stack{display:block;margin-top:0}
 
-    /* FIELD */
-    .field-group { margin-bottom: 22px; }
-    .field-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--dark); margin-bottom: 8px; }
-    .field-label .req { color: var(--red); margin-left: 3px; }
-    .field-input {
-      width: 100%; padding: 13px 16px; border: 2px solid var(--dark);
-      border-radius: 8px; font-size: 15px;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
-      background: var(--white); color: var(--dark); outline: none;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .field-input:focus { border-color: var(--red); box-shadow: 3px 3px 0 rgba(193,48,48,.15); }
-    .field-input::placeholder { color: #9c8770; }
-    .field-hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-    .form-divider { border: none; border-top: 1px dashed var(--tan); margin: 28px 0; }
+/* 날짜: 요일대로 두 줄로 서고, 고른 날에 동그라미를 친다 */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.date-pill-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin-top:18px}
+.date-placeholder{grid-column:1/-1;font-size:21px;color:var(--dim);padding:8px 0}
+.date-pill{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:44px 44px;column-gap:16px;padding:4px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none;font-size:19px;line-height:26px}
+.date-pill-month{grid-area:1/1;justify-self:center;align-self:start;padding-top:14px;font-size:15px;line-height:18px;font-weight:600;color:var(--sub)}
+.date-pill-day{grid-area:1/1/3/2;justify-self:center;align-self:end;padding-bottom:12px;font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.date-pill-dow{grid-area:1/2;align-self:end;font-weight:700;letter-spacing:-.03em}
+.date-pill-status{grid-area:2/2;align-self:start;font-size:17px;color:var(--sub)}
+.date-pill:after{content:"";position:absolute;left:-1px;top:2px;width:94px;height:92px;background:var(--lp) 0 0/100% 100% no-repeat;opacity:0;-webkit-mask-image:conic-gradient(from 26deg,transparent calc(360deg - var(--a)),#000 0);mask-image:conic-gradient(from 26deg,transparent calc(360deg - var(--a)),#000 0);transition:opacity .12s linear,--a 0s .12s;pointer-events:none}
+.date-pill.selected:after{opacity:1;--a:360deg;transition:--a .28s cubic-bezier(.45,.05,.35,1)}
+@media(hover:hover) and (pointer:fine){.date-pill:not(.past,.selected,:active):hover:after{opacity:.17;--a:360deg;transition:opacity .12s linear}}
+.date-pill.past{cursor:not-allowed}
+.date-pill.past>*{color:var(--dim);font-weight:500}
+.date-pill.past .date-pill-day:after{content:"";position:absolute;left:16px;top:54px;width:60px;height:1.5px;background:var(--dim);transform:rotate(-14deg)}
 
-    /* CLASS PILL */
-    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill-item { position: relative; }
-    .pill-item input[type="radio"] {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-    }
-    .pill-item input[type="radio"]:focus-visible + label { outline: 3px solid var(--dark); outline-offset: 3px; }
-    .pill-item label {
-      display: flex; align-items: center; gap: 9px; padding: 11px 18px;
-      border: 2px solid var(--tan); border-radius: 8px; background: var(--white);
-      font-size: 14px; font-weight: 600; color: var(--muted);
-      cursor: pointer; transition: all .15s; user-select: none;
-    }
-    .pill-item label:hover { border-color: var(--dark); color: var(--dark); transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--tan); }
-    .pill-item input:checked+label { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 3px 3px 0 var(--dark); transform: translate(-1px,-1px); }
-    .pill-emoji { font-size: 16px; flex-shrink: 0; }
+/* 남은 홀딩 횟수: 쓴 칸에 줄을 긋는다 */
+.quota-box{display:none;margin-top:44px;padding-top:28px;border-top:1px solid var(--hair);min-height:232px}
+.quota-box.show{display:block}
+.quota-title{font-size:21px;font-weight:700;letter-spacing:-.035em;line-height:1.4}
+.quota-left{font-size:46px;font-weight:800;letter-spacing:-.055em;line-height:1.3}
+.quota-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.quota-bar span{width:26px;height:26px;border:1.5px solid #5b6272;border-radius:3px;background:#fff}
+.quota-bar span.used{background:var(--ds) 50% 50%/27px 27px no-repeat}
+.quota-line{font-weight:700}
+.quota-sub{color:var(--sub)}
+.quota-box.over .quota-left,.quota-warn{color:var(--redh)}
+.quota-warn{font-size:19px;font-weight:700;margin-top:12px;text-wrap:pretty}
+.quota-ack{margin-top:10px}
 
-    /* DATE PILL */
-    .date-pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .date-pill {
-      display: flex; flex-direction: column; align-items: center;
-      padding: 10px 16px; border: 2px solid var(--tan); border-radius: 10px;
-      background: var(--white); cursor: pointer; transition: all .15s;
-      user-select: none; min-width: 78px;
-    }
-    .date-pill:hover:not(.past) { border-color: var(--dark); transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--tan); }
-    .date-pill:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
-    .date-pill.selected { background: var(--red); border-color: var(--red); box-shadow: 3px 3px 0 var(--dark); transform: translate(-1px,-1px); }
-    .date-pill.past { background: #f5f5f5; border-color: #ddd; cursor: not-allowed; opacity: .5; }
+/* 동의 */
+.consent-box{margin-top:64px;border-top:1px solid var(--ink)}
+.consent-box summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;line-height:30px;letter-spacing:-.03em;padding:18px 0 14px;touch-action:manipulation}
+.consent-box summary::-webkit-details-marker{display:none}
+.more{font-weight:500;color:var(--sub);text-decoration:underline #b4bac6 1.5px;text-underline-offset:5px;white-space:nowrap}
+.consent-body{font-size:17px;line-height:1.75;color:#2b303b;padding-bottom:14px}
+.consent-check span,.quota-ack span{position:relative;display:block;--y:28px;padding:13px 0 13px 42px;font-size:21px;line-height:30px;letter-spacing:-.035em;font-weight:600}
+.consent-check input,.quota-ack input{left:0;top:15px}
+.quota-ack span{font-size:19px}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-    .date-pill-month { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--muted); margin-bottom: 2px; }
-    .date-pill.selected .date-pill-month { color: rgba(255,255,255,.7); }
-    .date-pill.past .date-pill-month { color: #bbb; }
+/* 안내 문구는 빠진 칸 바로 아래에 붙는다 */
+.field-error{display:none;color:var(--redh);font-size:18px;font-weight:700;line-height:1.5;letter-spacing:-.03em;margin-top:12px}
+.bad .field-input{border-bottom-color:var(--red)}
+.bad .ln:after{background:var(--red)}
+.bad .pill-item label:before,.consent-check.bad span:before,.quota-ack.bad span:before{border-color:var(--red)}
 
-    .date-pill-day { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; line-height: 1; color: var(--dark); }
-    .date-pill.selected .date-pill-day { color: #fff; }
-    .date-pill.past .date-pill-day { color: #bbb; }
+/* 단추 */
+.btn-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:56px}
+.btn-next,.success-btn.primary{border:0;border-radius:5px;background:var(--red);color:#fff;font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.3;cursor:pointer;transition:background-color .12s linear,transform .12s var(--out)}
+.btn-next{min-width:296px;min-height:74px;padding:0 32px;margin-left:auto}
+.btn-next:not(:disabled):active,.success-btn.primary:active{transform:scale(.985)}
+.btn-next:disabled{background:#626a79;cursor:default}
+.btn-back,.success-back{border:0;background:none;color:var(--ink);font-size:19px;font-weight:600;line-height:28px;padding:16px 0;cursor:pointer;text-decoration:underline transparent 1.5px;text-underline-offset:6px;transition:text-decoration-color .12s linear}
 
-    .date-pill-dow { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
-    .date-pill.selected .date-pill-dow { color: rgba(255,255,255,.8); }
-    .date-pill.past .date-pill-dow { color: #bbb; }
+/* 완료: 더박스가 도장을 찍어 준다 */
+.success-box{display:none;animation:sheet .2s var(--out)}
+.success-tag{position:relative;display:inline-block;margin:14px 0 0 2px;padding:15px 22px 16px;border:5px solid var(--red);border-radius:9px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.6px var(--red);color:var(--red);font-size:39px;line-height:1.1;font-weight:800;letter-spacing:.02em;white-space:nowrap;transform:rotate(-7deg);animation:press .2s .06s cubic-bezier(.5,0,.75,.4) backwards}
+.success-tag:after{content:"";position:absolute;inset:-6px;background:var(--sp) 0 0/100% 100%}
+@keyframes press{from{opacity:0;transform:rotate(-3deg) scale(1.5)}}
+.success-h{font-size:74px;line-height:1.16;letter-spacing:-.062em;font-weight:800;margin-left:-.03em}
+.success-p{font-size:21px;line-height:1.68;letter-spacing:-.028em;margin-top:26px;max-width:32em;text-wrap:pretty}
+.success-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;margin-top:36px}
+.success-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.success-btn.primary{min-height:74px;padding:0 40px}
+.success-btn.sparkle{font-size:20px;font-weight:700;padding:14px 0;text-decoration:underline #14171f 2px;text-underline-offset:7px}
+.success-help{color:var(--sub);margin-top:22px}
+.success-back{display:inline-block;margin-top:34px;text-decoration-color:#b4bac6}
+.photo-disclaimer{font-size:15px;line-height:1.6;color:var(--sub);margin-top:36px;padding-top:18px;border-top:1px solid var(--hair);max-width:46em}
 
-    .date-pill-status { font-size: 10px; margin-top: 5px; font-weight: 700; }
-    .date-pill.selected .date-pill-status { color: rgba(255,255,255,.9); }
-    .date-pill.past .date-pill-status { color: #bbb; }
+/* 꼬리 */
+footer{display:grid;grid-template-columns:calc(var(--side) + var(--gap)) minmax(0,1fr) auto;column-gap:0;align-items:start;margin:0 var(--pad);padding:26px 0 40px;border-top:1px solid var(--hair);font-size:15px;line-height:1.7;color:var(--sub)}
+.footer-info{text-align:right}
+.footer-info a{display:inline-block;padding:10px 0;margin:-10px 0;text-decoration:underline #b4bac6 1px;text-underline-offset:4px}
 
-    .date-placeholder { font-size: 13px; color: var(--muted); padding: 12px 0; font-weight: 600; }
-
-    /* ERROR */
-    .field-error {
-      display: none; color: var(--red); font-size: 13px; font-weight: 700;
-      margin-top: 8px; padding: 10px 14px;
-      background: rgba(193,48,48,.07); border-radius: 6px; border-left: 3px solid var(--red);
-    }
-
-    /* BTN */
-    .btn-row { display: flex; gap: 12px; margin-top: 36px; }
-    .btn-submit {
-      flex: 1; padding: 16px 24px; background: var(--red); color: #fff;
-      border: 2px solid var(--red); border-radius: 8px; font-size: 15px; font-weight: 800;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer;
-      box-shadow: 4px 4px 0 var(--dark); transition: transform .15s, box-shadow .15s;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .btn-submit:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--dark); }
-    .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
-
-    /* SUCCESS */
-    .success-box { display: none; text-align: center; padding: 56px 32px; animation: stepIn .5s cubic-bezier(.34,1.56,.64,1); }
-    @keyframes stepIn { from { opacity:0; transform: translateY(20px) scale(.98) } to { opacity:1; transform: translateY(0) scale(1) } }
-    .success-icon { font-size: 80px; margin-bottom: 24px; }
-    .success-tag { display: inline-block; background: var(--green); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 4px; margin-bottom: 20px; }
-    .success-h { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px,7vw,72px); line-height: .9; color: var(--dark); letter-spacing: 2px; margin-bottom: 16px; }
-    .success-h .green { color: var(--green); }
-    .success-p { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 520px; margin: 0 auto 28px; }
-    .success-back {
-      display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px;
-      background: var(--dark); color: #fff; border-radius: 8px; border: 2px solid var(--dark);
-      font-size: 14px; font-weight: 800; text-decoration: none;
-      box-shadow: 4px 4px 0 var(--tan); transition: transform .15s, box-shadow .15s;
-    }
-    .success-back:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--tan); }
-
-    /* FOOTER */
-    footer {
-      background: var(--dark); padding: 32px 48px;
-      border-top: 2px solid rgba(255,255,255,.06);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 3px; color: #fff; }
-    .footer-logo span { color: var(--red); }
-    .footer-info { font-size: 12px; color: rgba(255,255,255,.62); line-height: 1.6; text-align: right; }
-    .footer-info a { color: rgba(255,255,255,.62); text-decoration: none; }
-    .consent-box { background: var(--warm); border: 1px solid var(--tan); border-radius: 10px; padding: 16px 18px; margin-top: 28px; }
-    .consent-box summary { font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--dark); cursor: pointer; }
-    .consent-box .consent-body { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
-    .quota-box { display: none; margin-top: 16px; border: 2px solid var(--dark); border-radius: 14px; background: #fff; padding: 16px 18px; }
-    .quota-box.show { display: block; }
-    .quota-title { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
-    .quota-line { font-size: 15px; font-weight: 700; line-height: 1.6; }
-    .quota-left { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 1px; color: var(--green); line-height: 1; }
-    .quota-bar { display: flex; gap: 6px; margin: 10px 0 6px; }
-    .quota-bar span { flex: 1; height: 10px; border-radius: 5px; background: var(--tan); }
-    .quota-bar span.used { background: var(--dark); }
-    .quota-sub { font-size: 13px; color: var(--muted); line-height: 1.6; }
-    .quota-box.over { border-color: var(--red); background: #FFF1EE; }
-    .quota-box.over .quota-left { color: var(--red); }
-    .quota-warn { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--red); line-height: 1.6; }
-    .quota-ack { display: flex; gap: 9px; align-items: flex-start; margin-top: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .quota-ack input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--red); flex-shrink: 0; }
-    .consent-check { display: flex; align-items: flex-start; gap: 9px; margin-top: 14px; font-size: 13px; color: var(--dark); font-weight: 600; cursor: pointer; }
-    .consent-check input { width: 17px; height: 17px; margin-top: 1px; accent-color: var(--red); flex-shrink: 0; }
-    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-    /* REDUCED MOTION */
-    @media (prefers-reduced-motion: reduce) {
-      .topbar-track { animation: none; }
-      .hero-dot { animation: none; }
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-
-    /* RESPONSIVE */
-    @media(max-width:768px) {
-      .topbar { display: none; }
-      header { padding: 0 20px; height: 56px; }
-      .form-hero { padding: 44px 24px 40px; }
-      .rules-wrap { padding: 28px 24px; }
-      .rules-tickets { flex-direction: column; }
-      .form-container { padding: 40px 20px 60px; }
-      .form-card { padding: 28px 20px; }
-      footer { flex-direction: column; gap: 12px; padding: 28px 24px; }
-      .footer-info { text-align: center; }
-    }
+@media(max-width:1099px){
+ :root{--side:220px;--gap:48px;--pad:40px}
+ .step-h2{font-size:42px}.field-label{font-size:25px}.course{grid-template-columns:minmax(0,1fr) 250px;column-gap:36px}
+ .scale .pill-item label{padding-right:0}
+}
+@media(max-width:860px){
+ .two,.form-step.active{display:block}
+ .form-step>.step-head{position:static;margin-bottom:40px}
+ .step-sub{max-width:none}
+ .hero-h1{font-size:min(76px,9.9vw);margin-bottom:28px}
+ .hero-tag{margin-bottom:14px;line-height:1.5}
+ .rules-title{margin-bottom:20px;font-size:32px}
+ .stamp-at{margin-bottom:34px}
+ footer{display:block}.foot-line{margin:8px 0}.footer-info{text-align:left}
+}
+@media(max-width:600px){
+ :root{--pad:20px}
+ html{scroll-padding-top:64px}
+ body{font-size:17px}
+ header{height:58px}.header-right{font-size:15px}
+ .prog-label{font-size:15px;line-height:22px;padding:2px 0 8px}
+ .form-hero{padding:32px var(--pad) 44px}
+ .hero-h1{font-size:min(44px,10.6vw);letter-spacing:-.065em;margin-bottom:20px}
+ .hero-en{display:block;font-size:.42em;margin:6px 0 0 .1em}
+ .hero-tag{font-size:16px;margin-bottom:8px}
+ .hero-desc,.booking-note{font-size:18px;line-height:1.66}
+ .rules-wrap{padding:36px var(--pad) 48px}
+ .rules-title{font-size:28px;margin-bottom:16px}
+ .rules-tickets{margin-top:28px}
+ .ticket{flex-wrap:wrap;padding:13px 0 15px;min-height:0}
+ .ticket-count{font-size:21px;width:62px}.ticket-label{width:auto}
+ .bx{order:9;flex:0 0 100%;width:auto;padding-right:calc(100% - var(--n)*16px);background-origin:content-box;background-clip:content-box;height:12px;background-size:16px 12px;margin-top:9px}
+ .form-container{padding:36px var(--pad) 72px}
+ .form-step>.step-head{margin-bottom:32px}
+ .step-tag{font-size:16px}.step-h2{font-size:38px;margin:6px 0 10px -.03em}.step-sub{font-size:16px}
+ .half-row{display:block}.half-row>div+div{margin-top:36px}
+ .field-group+.field-group{margin-top:36px}
+ .field-label{font-size:22px;line-height:1.4}.opt{font-size:16px}
+ .field-hint,.choice-hint{font-size:16px;margin-top:10px}
+ .form-divider{margin:40px 0 36px}
+ .field-input{height:54px;font-size:20px}
+ .field-textarea{--h:42px;font-size:19px}
+ .pill-group{column-gap:44px;margin-top:10px}
+ .pill-group.col2{grid-template-columns:minmax(0,1fr)}
+ .pill-group.col2.short{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px}
+ .pill-item label,.consent-check span,.quota-ack span{font-size:18.5px}
+ .pill-item label{padding-left:40px;padding-right:0}
+ /* 자를 세운다 */
+ .pill-group.scale{display:block;margin-top:12px}
+ .scale:before{left:11.5px;right:auto;top:28px;bottom:28px;width:1.5px;height:auto}
+ .scale .pill-item{--y:28px}.scale .pill-item label{padding:13px 0 13px 40px;margin-right:0;line-height:30px}
+ .cond-field{padding-left:0;margin-top:14px}.cond-field .field-label{font-size:18.5px}
+ .course{display:block;margin-top:14px}
+ .program-guide dt{font-size:19px}.program-guide>div+div{margin-top:18px}
+ .program-videos{margin-top:26px}
+ .video-guide-intro,.video-length-button,.video-status{font-size:16px}
+ .program-video{max-width:270px}
+ .pick{margin-top:26px;padding-top:12px}
+ .date-pill-group{column-gap:0;margin-top:12px}
+ .date-pill{grid-template-columns:78px minmax(0,1fr);grid-template-rows:38px 38px;column-gap:10px;font-size:17.5px}
+ .date-pill-month{padding-top:11px;font-size:14px;line-height:17px}.date-pill-day{font-size:34px;line-height:38px;padding-bottom:10px}
+ .date-pill-status{font-size:16px}
+ .date-pill:after{width:80px;height:80px;top:2px}
+ .date-pill.past .date-pill-day:after{left:12px;top:46px;width:54px}
+ .date-placeholder{font-size:18.5px}
+ .quota-box{margin-top:32px;padding-top:22px;min-height:214px}.quota-title{font-size:19px}.quota-left{font-size:40px}
+ .quota-bar{gap:7px}.quota-bar span{width:24px;height:24px}
+ .quota-warn,.quota-ack span{font-size:17.5px}
+ .consent-box{margin-top:48px}.consent-box summary{font-size:17px;line-height:27px}.consent-body{font-size:16px}
+ .field-error{font-size:17px}
+ .btn-row{margin-top:40px;gap:20px}
+ .btn-next{flex:1;min-width:0;min-height:62px;font-size:19px;padding:0 16px}
+ .btn-back{font-size:18px}
+ .success-tag{font-size:32px;padding:12px 18px 13px;border-width:4.5px;margin-top:10px}
+ .success-h{font-size:46px}.success-p{font-size:18px;margin-top:20px}
+ .success-actions{display:block;margin-top:28px}.success-btn.primary{display:flex;min-height:62px;font-size:19px}.success-btn.sparkle{margin-top:14px;font-size:18px}
+ .success-help{margin-top:12px}
+ footer{padding:22px 0 32px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.pill-item:nth-child(5n+1){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M5.3 21.9Q4.3 22.4 4.8 23.9Q5.3 25.3 6.2 27.1Q7 28.9 8.1 30.2Q9.2 31.4 10.1 32.2Q10.9 33.1 11.3 34.2Q11.7 35.3 13.1 36.4Q14.5 37.5 15.5 36.2Q16.5 34.9 17.3 33.3Q18 31.6 19.7 28.9Q21.4 26.1 23.5 23.1Q25.6 20.1 27.7 17.8Q29.7 15.4 31.8 13.4Q33.8 11.4 35.9 9.8Q37.9 8.2 39.4 7.2Q40.9 6.1 40.5 5.5Q40.2 5 38.5 5.9Q36.9 6.8 34.7 8.2Q32.4 9.7 30.1 11.5Q27.8 13.4 25.5 15.8Q23.1 18.1 20.8 21.1Q18.5 24.2 16.7 27Q14.9 29.8 14.1 31.6Q13.3 33.4 13.5 33.7Q13.8 34 14.3 33.8Q14.8 33.6 14.2 32.4Q13.6 31.2 12.5 30.2Q11.4 29.2 10.4 28.3Q9.4 27.3 8.5 25.8Q7.7 24.2 7 22.9Q6.3 21.5 5.3 21.9Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+2){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M5 23.8Q4.2 24.5 4.8 25.4Q5.4 26.3 6.4 27.4Q7.3 28.6 8.4 29.8Q9.4 31 10.3 32Q11.3 33.1 11.7 34.2Q12.1 35.4 13.5 36.3Q14.8 37.3 15.7 36.1Q16.6 34.9 17.4 33.2Q18.1 31.6 20.2 28.7Q22.3 25.9 24.7 22.8Q27.2 19.7 29.3 17.5Q31.3 15.3 33.3 13.5Q35.3 11.6 37.5 9.8Q39.6 8 41.2 6.6Q42.9 5.3 42.5 4.8Q42.2 4.4 40.4 5.6Q38.7 6.7 36.4 8.4Q34 10.1 31.9 11.8Q29.7 13.5 27.4 15.7Q25.1 17.8 22.5 20.9Q19.9 24 17.7 26.9Q15.5 29.9 14.6 31.7Q13.8 33.6 14 33.9Q14.2 34.2 14.7 34Q15.2 33.7 14.6 32.5Q14 31.2 12.8 30Q11.7 28.8 10.5 27.7Q9.4 26.6 8.4 25.6Q7.4 24.6 6.6 23.8Q5.8 23.1 5 23.8Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+3){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M4.8 25.3Q4.4 26.3 5.1 26.6Q5.8 27 6.6 27.5Q7.5 28.1 8.6 29.4Q9.6 30.7 10.6 32.1Q11.6 33.5 12.1 34.8Q12.5 36 13.9 36.9Q15.3 37.8 16.2 36.6Q17.2 35.4 17.9 33.8Q18.7 32.1 20.4 29.2Q22.1 26.3 24.1 23.2Q26.2 20 28.3 17.6Q30.3 15.2 32.4 13.1Q34.4 11.1 36.4 9.4Q38.4 7.8 39.9 6.7Q41.4 5.5 41.1 5.1Q40.8 4.6 39.1 5.5Q37.5 6.5 35.3 8Q33.1 9.5 30.8 11.4Q28.5 13.4 26.2 15.8Q23.9 18.2 21.6 21.4Q19.4 24.6 17.6 27.5Q15.8 30.5 15 32.3Q14.2 34.1 14.4 34.4Q14.5 34.7 15.1 34.5Q15.7 34.3 15 33.1Q14.4 31.8 13.2 30.3Q12 28.8 10.7 27.4Q9.4 26 8.1 25.3Q6.9 24.6 6 24.5Q5.1 24.3 4.8 25.3Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+4){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M4.2 23.4Q3.5 24.2 4.4 25.1Q5.3 26 6.4 27.1Q7.5 28.2 8.4 29.2Q9.3 30.2 9.9 31.1Q10.6 32 11 33.1Q11.5 34.3 12.8 35.3Q14.2 36.2 15.1 35.1Q16.1 33.9 16.8 32.2Q17.6 30.5 19.5 27.6Q21.4 24.7 23.6 21.5Q25.9 18.4 28 16.2Q30.1 14 32.2 12.2Q34.3 10.3 36.4 8.4Q38.5 6.5 40.1 5.1Q41.7 3.8 41.4 3.3Q41 2.9 39.3 4.1Q37.6 5.3 35.3 7Q33 8.7 30.7 10.5Q28.5 12.2 26.1 14.3Q23.7 16.5 21.3 19.7Q18.8 22.9 16.8 25.9Q14.8 28.9 14 30.7Q13.2 32.5 13.4 32.9Q13.6 33.2 14.1 32.9Q14.6 32.6 14 31.5Q13.4 30.3 12.5 29.2Q11.6 28.1 10.6 27.1Q9.5 26.1 8.3 25.1Q7 24 5.9 23.3Q4.9 22.5 4.2 23.4Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+5){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M6 24.1Q5.1 24.7 5.5 25.4Q5.8 26.1 6.5 27.2Q7.2 28.2 8.3 29.6Q9.3 31 10.3 32.4Q11.3 33.7 11.7 35Q12.1 36.2 13.5 37.1Q14.8 38.1 15.8 36.9Q16.7 35.7 17.5 34Q18.2 32.3 20.1 29.2Q22 26.1 24.2 22.7Q26.4 19.3 28.1 16.9Q29.8 14.4 31.4 12.3Q33.1 10.3 34.9 8.6Q36.8 6.8 38.2 5.6Q39.7 4.3 39.3 3.9Q39 3.4 37.4 4.5Q35.8 5.6 33.7 7.3Q31.7 9 29.9 11Q28 12.9 26.1 15.4Q24.2 17.8 21.8 21.1Q19.5 24.4 17.5 27.6Q15.4 30.7 14.6 32.5Q13.8 34.4 14 34.7Q14.2 35 14.7 34.8Q15.3 34.5 14.6 33.3Q14 32.1 12.8 30.6Q11.7 29.2 10.5 27.9Q9.4 26.5 8.7 25.6Q7.9 24.6 7.4 24.1Q6.9 23.5 6 24.1Z'/%3E%3C/svg%3E")}
+:root{--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M5 23.8Q4.2 24.5 4.8 25.4Q5.4 26.3 6.4 27.4Q7.3 28.6 8.4 29.8Q9.4 31 10.3 32Q11.3 33.1 11.7 34.2Q12.1 35.4 13.5 36.3Q14.8 37.3 15.7 36.1Q16.6 34.9 17.4 33.2Q18.1 31.6 20.2 28.7Q22.3 25.9 24.7 22.8Q27.2 19.7 29.3 17.5Q31.3 15.3 33.3 13.5Q35.3 11.6 37.5 9.8Q39.6 8 41.2 6.6Q42.9 5.3 42.5 4.8Q42.2 4.4 40.4 5.6Q38.7 6.7 36.4 8.4Q34 10.1 31.9 11.8Q29.7 13.5 27.4 15.7Q25.1 17.8 22.5 20.9Q19.9 24 17.7 26.9Q15.5 29.9 14.6 31.7Q13.8 33.6 14 33.9Q14.2 34.2 14.7 34Q15.2 33.7 14.6 32.5Q14 31.2 12.8 30Q11.7 28.8 10.5 27.7Q9.4 26.6 8.4 25.6Q7.4 24.6 6.6 23.8Q5.8 23.1 5 23.8Z'/%3E%3C/svg%3E");--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 84'%3E%3Cpath fill='%23fff' d='M65.8 12.7L64.8 13.6L63.2 12.7L64.8 11.7zM19.6 35.7L19.4 38.1L17.0 37.3L15.0 35.7L16.7 34.1L18.9 34.4zM62.5 68.6L61.7 69.3L61.2 68.6L61.7 67.8zM86.5 26.4L85.8 27.7L84.9 26.9L84.6 25.8L85.9 25.3zM15.2 43.0L14.8 43.8L13.9 43.4L13.9 42.7L14.9 42.3zM119.0 38.3L116.0 39.7L113.4 38.3L116.0 35.7zM57.8 32.4L57.3 33.4L56.1 33.5L56.0 31.7L57.4 30.6zM17.7 37.7L16.6 38.6L15.2 38.3L14.9 36.8L16.4 37.0zM47.2 19.6L46.8 20.5L45.8 20.3L45.7 19.6L45.7 18.6L47.0 18.8zM175.6 80.0L174.7 81.4L173.7 80.8L173.0 80.0L173.5 79.1L174.6 79.0zM21.0 30.5L20.3 30.9L19.8 30.5L20.3 29.9zM199.3 39.1L198.9 39.9L197.5 39.6L198.1 38.3L199.0 38.5zM110.3 2.3L109.1 3.1L107.8 2.7L107.5 1.6L109.1 1.4zM47.4 68.2L44.6 69.8L42.4 68.2L44.6 66.9zM58.1 21.8L57.0 23.6L54.8 22.9L54.7 21.8L55.3 20.8L56.8 20.1zM170.1 40.3L168.6 42.2L166.5 41.3L166.8 39.6L168.7 39.0zM161.1 81.6L160.6 82.3L159.6 82.0L159.0 80.9L160.4 80.4zM196.9 55.2L196.1 56.3L195.1 55.2L196.1 54.5zM174.9 69.4L174.3 70.1L173.8 69.4L174.3 68.5zM71.8 38.5L71.3 39.5L70.2 39.1L69.7 38.5L70.4 37.3L71.2 37.6zM145.9 46.7L145.6 47.2L144.6 47.3L144.4 46.7L144.6 46.0L145.6 45.8zM89.8 51.5L89.2 52.4L88.1 52.7L87.3 51.5L87.9 50.7L89.3 50.2zM168.5 11.5L168.1 11.8L167.5 11.9L167.4 11.3L168.2 11.0zM29.9 74.2L28.6 74.9L27.4 74.2L28.6 72.8zM81.3 35.4L81.0 36.1L80.0 35.8L80.1 35.0L81.1 34.9zM184.1 19.2L183.7 19.6L183.4 19.2L183.7 18.6zM52.9 12.5L52.2 13.7L51.3 13.8L50.8 12.5L51.3 11.8L52.4 11.8zM53.6 10.2L53.1 10.7L52.6 10.6L52.3 9.8L53.0 9.9zM187.4 52.8L186.4 53.8L185.8 52.8L186.4 51.5zM111.7 15.9L110.2 16.9L109.2 15.9L110.2 14.9zM138.6 82.5L137.5 83.3L136.8 82.5L137.5 82.0zM148.7 21.5L148.2 22.3L147.6 21.5L148.2 20.8zM32.7 37.4L31.8 38.1L30.6 37.8L30.9 37.2L31.7 36.7zM101.3 16.9L100.6 18.1L99.5 16.9L100.6 16.1zM192.5 71.7L191.9 72.4L191.1 72.3L190.9 71.7L191.3 70.9L192.0 71.1zM87.4 58.9L85.8 60.3L85.2 58.9L85.8 57.6zM191.5 54.0L191.2 54.5L190.7 54.0L191.2 53.5zM50.2 22.2L48.9 23.3L48.3 22.2L48.9 21.5zM54.0 61.3L53.1 61.9L52.4 61.3L53.1 60.5zM129.1 6.5L128.7 7.2L128.2 6.8L128.1 6.0L128.8 5.7zM59.2 43.4L58.6 44.1L57.0 44.2L57.7 42.8L58.6 42.1zM90.4 22.6L89.9 23.1L89.2 22.6L89.9 22.0zM23.5 30.7L23.0 31.8L21.8 31.4L21.7 30.1L22.8 29.9zM66.4 28.4L64.9 29.6L64.1 28.4L64.9 27.1zM18.2 77.7L15.7 80.0L13.3 78.6L12.8 76.6L15.9 75.3zM157.5 35.9L157.3 36.3L156.9 36.5L156.5 35.9L156.8 35.4L157.3 35.4zM110.9 14.3L110.4 15.4L109.2 14.8L109.2 13.7L110.2 13.3zM17.3 42.1L15.6 44.5L13.4 43.3L13.6 41.1L15.7 40.3zM74.6 68.0L73.7 68.7L73.0 68.0L73.7 67.4zM194.8 10.6L194.0 11.4L193.1 11.4L192.4 10.6L192.8 9.3L193.9 10.0zM142.9 75.2L142.6 76.4L141.4 76.1L140.9 75.2L141.5 74.6L142.6 74.6zM166.5 58.9L165.5 60.3L163.2 59.7L163.0 57.2L165.8 56.8zM87.9 64.2L87.5 64.6L86.8 64.2L87.5 63.5zM57.9 26.6L55.7 29.4L53.1 26.6L55.7 24.5zM135.9 35.3L134.9 35.8L134.2 35.3L134.9 34.7zM160.3 62.1L159.4 63.5L158.5 62.1L159.4 61.2zM191.1 41.6L190.4 42.4L189.4 41.6L190.4 40.9zM83.8 59.6L83.3 60.1L82.7 59.9L82.6 59.2L83.3 59.0zM65.5 60.9L62.8 62.3L61.2 62.1L60.0 59.6L63.2 59.1zM155.2 25.9L154.3 28.0L152.0 27.0L151.6 24.7L154.5 24.3zM126.1 34.0L125.1 34.8L124.4 34.0L125.1 33.1zM192.6 3.7L191.4 5.2L189.9 5.3L188.6 3.7L189.7 2.8L191.7 2.4zM156.0 66.3L155.5 67.6L154.6 67.0L154.7 65.9L155.7 65.4zM157.8 50.0L156.8 51.3L155.6 50.0L156.8 49.0zM21.9 6.1L21.0 7.6L20.2 6.1L21.0 4.6zM49.7 45.2L47.9 46.7L46.1 46.7L45.2 45.2L46.2 43.8L47.9 42.8zM38.5 5.4L37.7 6.3L36.5 5.4L37.6 4.4zM168.5 76.8L168.3 77.4L167.8 77.0L167.7 76.6L168.3 76.2zM134.8 0.5L133.4 1.7L132.5 2.4L132.0 0.5L131.9 -1.1L134.0 -0.7zM74.7 52.2L74.4 52.6L73.7 52.2L74.4 51.7zM131.8 33.4L130.9 33.9L129.8 34.0L130.0 33.1L130.9 32.5zM130.3 32.8L128.9 33.5L128.2 32.8L128.9 31.6zM26.9 4.3L26.4 5.2L25.6 4.8L25.4 4.3L25.7 3.9L26.3 3.6zM159.5 67.6L158.4 68.3L157.5 67.6L158.4 66.7z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+1){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M73.7 19.7Q74 19.1 68.2 15.3Q62.3 11.4 55 9.7Q47.8 7.9 40.2 9.2Q32.6 10.4 26.1 14.6Q19.6 18.7 15.2 24.8Q10.8 30.9 8.7 38Q6.6 45.1 6.9 52.4Q7.3 59.8 10.3 66.6Q13.3 73.4 18.7 78.6Q24.1 83.9 30.9 86.9Q37.7 90 45.2 91Q52.6 91.9 60.2 90.8Q67.8 89.6 74.8 86Q81.8 82.4 87.1 76.3Q92.3 70.2 94.4 62.5Q96.5 54.8 95.2 47.1Q94 39.4 90.3 32.8Q86.6 26.2 81.3 20.9Q76 15.6 69.2 12Q62.4 8.4 54.7 7.1Q46.9 5.8 46.8 6.3Q46.7 6.7 54.3 8.4Q61.8 10.2 68 14Q74.2 17.9 79.2 23Q84.1 28.1 87.5 34.2Q91 40.4 92.2 47.5Q93.4 54.7 91.5 61.7Q89.6 68.8 84.9 74.5Q80.1 80.2 73.5 83.6Q66.9 87 59.7 88.1Q52.6 89.2 45.5 88.3Q38.5 87.5 32 84.6Q25.6 81.7 20.6 76.7Q15.6 71.8 12.8 65.5Q10.1 59.1 9.8 52.3Q9.5 45.4 11.5 38.8Q13.5 32.2 17.6 26.6Q21.7 21 27.7 17.2Q33.7 13.4 40.7 12.2Q47.7 11 54.5 12.4Q61.4 13.7 67.3 17Q73.3 20.3 73.7 19.7Z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+2){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M68 14.7Q68.2 13.9 61.6 11.7Q54.9 9.5 47.7 9.7Q40.6 10 33.8 12.5Q27.1 15 21.4 19.4Q15.6 23.9 11.6 30Q7.5 36.2 6.1 43.5Q4.7 50.8 6.5 58Q8.2 65.3 12.6 71.1Q17 77 22.8 81.1Q28.7 85.3 35.3 87.8Q42 90.3 49.2 91.1Q56.5 92 64 90.5Q71.5 89 78 84.7Q84.6 80.4 88.8 73.8Q93 67.3 94.3 59.8Q95.7 52.4 94.5 45Q93.3 37.6 90 31Q86.6 24.4 81.2 19.1Q75.7 13.9 68.7 10.9Q61.7 7.9 54.1 7.4Q46.5 7 46.5 7.4Q46.5 7.8 53.9 8.7Q61.2 9.6 67.7 12.8Q74.2 16.1 79.1 21.2Q84.1 26.2 87.2 32.4Q90.3 38.6 91.5 45.5Q92.6 52.3 91.3 59.3Q90.1 66.2 86.3 72.2Q82.4 78.3 76.4 82.3Q70.4 86.3 63.4 87.8Q56.4 89.2 49.5 88.4Q42.6 87.7 36.3 85.3Q29.9 82.9 24.4 79Q18.8 75.1 14.8 69.6Q10.7 64.1 9.1 57.4Q7.5 50.7 8.9 44Q10.2 37.3 14 31.6Q17.8 25.9 23.2 21.8Q28.6 17.7 34.9 15.4Q41.2 13 47.9 12.5Q54.6 12 61.2 13.7Q67.8 15.4 68 14.7Z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+3){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M68.4 15.9Q68.6 15.4 62.1 12.4Q55.7 9.5 48.1 8.8Q40.6 8.1 33.2 10.5Q25.8 13 20.2 18.2Q14.5 23.5 11.6 30.4Q8.7 37.3 8.2 44.4Q7.7 51.5 9.2 58.4Q10.7 65.3 14.2 71.6Q17.7 77.9 23.3 82.9Q28.9 87.9 36.2 90.5Q43.5 93.1 51.3 92.9Q59.1 92.7 66.4 89.9Q73.6 87.1 79.5 82.2Q85.4 77.2 89.4 70.6Q93.3 64 94.4 56.5Q95.5 48.9 93.7 41.5Q91.8 34.1 87.6 27.9Q83.3 21.7 77.4 17Q71.5 12.4 64.3 9.5Q57.1 6.7 49.2 6.2Q41.2 5.8 41.2 6.3Q41.1 6.8 48.9 7.7Q56.6 8.6 63.3 11.7Q70 14.8 75.5 19.3Q81.1 23.8 85.1 29.6Q89.1 35.4 90.9 42.2Q92.7 49 91.7 56.1Q90.6 63.1 87 69.3Q83.4 75.5 77.8 80.1Q72.3 84.8 65.4 87.4Q58.6 90.1 51.3 90.3Q44 90.5 37.2 88Q30.4 85.5 25.2 80.8Q20 76.1 16.8 70.2Q13.6 64.2 12.2 57.8Q10.8 51.3 11.3 44.7Q11.7 38 14.4 31.7Q17.1 25.3 22.3 20.5Q27.4 15.6 34.2 13.3Q41 11 48.1 11.4Q55.2 11.7 61.7 14.1Q68.1 16.5 68.4 15.9Z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+4){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M71.9 16.8Q72.1 16 65.7 13.7Q59.2 11.3 52.4 10.9Q45.5 10.4 38.7 11.8Q31.8 13.1 25.4 16.5Q18.9 19.8 14 25.4Q9.1 31 7 38.2Q4.8 45.3 5.8 52.6Q6.8 59.9 10.2 66.3Q13.6 72.6 18.6 77.6Q23.6 82.6 29.9 86.2Q36.1 89.7 43.3 91.2Q50.5 92.8 58 91.8Q65.4 90.8 72.1 87.3Q78.8 83.7 83.8 78.2Q88.9 72.7 91.9 65.9Q95 59.1 95.6 51.5Q96.2 44 93.9 36.7Q91.7 29.4 86.7 23.5Q81.7 17.7 74.9 14.2Q68.2 10.7 60.9 9.5Q53.7 8.3 53.6 8.7Q53.5 9 60.6 10.6Q67.6 12.3 73.8 16Q80 19.7 84.5 25.3Q89 30.8 91.1 37.6Q93.1 44.4 92.5 51.3Q91.9 58.3 89.1 64.6Q86.3 71 81.6 76.2Q76.9 81.3 70.7 84.6Q64.5 88 57.6 88.9Q50.6 89.9 43.9 88.5Q37.1 87.1 31.2 83.8Q25.3 80.5 20.5 75.8Q15.7 71 12.5 65.1Q9.3 59.1 8.4 52.3Q7.5 45.6 9.6 39Q11.6 32.4 16.2 27.3Q20.7 22.1 26.8 19.1Q32.8 16 39.3 14.7Q45.7 13.5 52.3 13.7Q58.8 13.8 65.2 15.7Q71.7 17.5 71.9 16.8Z'/%3E%3C/svg%3E")}
+.quota-bar span:nth-child(3n+1){--ds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath fill='%231f45b5' d='M3.4 25.7Q4 26.2 5.9 24.4Q7.8 22.6 10 20.2Q12.1 17.9 13.8 16.1Q15.4 14.4 17 12.7Q18.7 11.1 20.7 9.2Q22.7 7.2 24.3 5.7Q25.9 4.1 25.3 3.5Q24.7 2.9 23.1 4.4Q21.5 5.9 19.4 7.8Q17.3 9.7 15.6 11.3Q14 12.9 12.2 14.6Q10.5 16.3 8.3 18.7Q6.1 21 4.5 23.1Q2.9 25.2 3.4 25.7Z'/%3E%3C/svg%3E")}
+.quota-bar span:nth-child(3n+2){--ds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath fill='%231f45b5' d='M4.2 25.5Q4.7 26 6.5 24.6Q8.2 23.1 10.2 21.1Q12.1 19 13.9 17.2Q15.6 15.5 17.3 13.6Q19 11.8 20.7 9.5Q22.3 7.1 23.5 5.3Q24.7 3.4 24.1 2.9Q23.4 2.5 22.1 4.3Q20.9 6.1 19.2 8.3Q17.5 10.6 15.9 12.3Q14.2 14 12.4 15.7Q10.6 17.4 8.5 19.4Q6.5 21.5 5.1 23.2Q3.7 25 4.2 25.5Z'/%3E%3C/svg%3E")}
+.quota-bar span:nth-child(3n+3){--ds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath fill='%231f45b5' d='M3.6 25.9Q4.1 26.4 5.8 24.8Q7.5 23.1 9.4 20.8Q11.4 18.6 13 16.6Q14.7 14.6 16.4 12.7Q18.2 10.8 20.5 8.6Q22.8 6.5 24.7 4.8Q26.5 3.1 26 2.5Q25.5 1.9 23.5 3.5Q21.6 5.1 19.2 7.3Q16.8 9.4 15 11.3Q13.2 13.2 11.4 15.2Q9.7 17.1 7.7 19.3Q5.7 21.6 4.4 23.5Q3 25.4 3.6 25.9Z'/%3E%3C/svg%3E")}
   </style>
+<style>/* PC: the six letter sizes of the other pages */
+@media(min-width:861px){
+html body{font-size:17px}
+html body .hero-h1,html body .success-h{font-size:60px}
+html body .step-h2,html body .rules-title,html body .quota-left{font-size:44px}
+html body .date-pill-day,html body .success-tag{font-size:28px}
+html body .hero-en,html body .field-label,html body .cond-field .field-label,html body .field-input,html body .field-textarea,html body .ticket-count,html body .program-guide dt,html body .quota-title,html body .logo,html body .footer-logo{font-size:20px}
+html body .hero-desc,html body .booking-note,html body .step-sub,html body .opt,html body .field-hint,html body .choice-hint,html body .pill-item label,html body .video-guide-intro,html body .video-length-button,html body .video-status,html body .video-error,html body .date-placeholder,html body .date-pill,html body .date-pill-status,html body .quota-warn,html body .consent-box summary,html body .consent-body,html body .consent-check span,html body .quota-ack span,html body .field-error,html body .btn-next,html body .success-btn.primary,html body .success-btn.sparkle,html body .btn-back,html body .success-back,html body .success-p{font-size:17px}
+html body .header-right,html body .prog-label,html body .step-tag,html body .date-pill-month,html body .photo-disclaimer,html body footer{font-size:14px}
+html body .hero-h1{line-height:1.2;letter-spacing:-.045em;margin-bottom:36px}html body .step-h2,html body .rules-title{line-height:1.25;letter-spacing:-.045em}html body .btn-next{min-width:220px;min-height:60px}}</style>
+<style data-phone>
+/* 홀딩 신청서 휴대폰: 다른 쪽과 같은 여섯 글자 크기 */
+@media(max-width:860px){
+:root{--pad:22px}html body{font-size:16px}
+.header-right,.step-tag,.opt,.field-hint,.date-pill-month,.date-pill-status,.photo-disclaimer,footer,footer :is(span,a,p,div):not(.footer-logo,.footer-logo *){font-size:13px}
+html .hero-h1{font-size:34px;line-height:1.24;letter-spacing:-.035em}.hero-en{font-size:13px;margin:4px 0 0}
+.step-h2,.rules-title,.quota-left,.success-h{font-size:28px;line-height:1.32;letter-spacing:-.035em}
+.success-tag,.date-pill-day{font-size:21px}
+.hero-tag,.field-label,.field-input,.field-textarea,.ticket-count,.quota-title,.logo,.footer-logo{font-size:18px}
+.hero-desc,.booking-note,.step-sub,.rules-list li,.rules-list strong,.ticket-label,.ticket-hold,.pill-item label,.date-placeholder,.date-pill,.quota-warn,.quota-ack span,.consent-check span,.consent-box summary,.consent-body,.field-error,.btn-next,.btn-back,.success-p,.success-btn,.success-back,.more{font-size:16px!important}
+.btn-next{min-height:56px;font-weight:700}
+}
+</style>
 </head>
+<body class="hold">
 
-<body>
+<header>
+  <a href="https://busanthebox-coder.github.io/thebox/intro/" class="logo" lang="en"><span class="logo-the">THE</span><span class="logo-box">BOX</span></a>
+  <div class="header-right">홀딩 신청서</div>
+</header>
 
-  <!-- TOPBAR -->
-  <div class="topbar">
-    <div class="topbar-track">
-      <span>홀딩 신청</span><span class="dot">·</span>
-      <span>HOLDING REQUEST</span><span class="dot">·</span>
-      <span>TheBox Busan</span><span class="dot">·</span>
-      <span>Korean Community</span><span class="dot">·</span>
-      <span>홀딩 신청</span><span class="dot">·</span>
-      <span>HOLDING REQUEST</span><span class="dot">·</span>
-      <span>TheBox Busan</span><span class="dot">·</span>
-      <span>Korean Community</span><span class="dot">·</span>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <a href="https://busanthebox-coder.github.io/thebox/intro/" class="logo" target="_blank" rel="noopener">
-      <div class="logo-badge">📦</div>
-      <span class="logo-the">THE</span><span class="logo-box">BOX</span>
-    </a>
-    <div class="header-right">홀딩 신청서</div>
-  </header>
-
-  <!-- HERO -->
+<main>
   <section class="form-hero">
-    <div class="hero-inner">
-      <div class="hero-tag"><span class="hero-dot"></span> 더박스 부산</div>
-      <h1 class="hero-h1">HOLDING<br><span class="red">REQUEST</span></h1>
-      <p class="hero-ko">홀딩 신청서</p>
+    <h1 class="hero-h1">홀딩 신청서 <span class="hero-en" lang="en">HOLDING REQUEST</span></h1>
+    <div class="two">
+      <p class="hero-tag">더박스 부산</p>
       <p class="hero-desc">
         수업 홀딩을 신청합니다.<br>
         <strong>반을 선택하면 신청 가능한 날짜가 자동으로 표시됩니다.</strong><br>
-        신청은 수업 <strong>하루 전 오후 10시(한국시간)까지</strong>만 가능합니다.
+        신청은 수업 <strong class="hl">하루 전 오후 10시(한국시간)까지</strong>만 가능합니다.
       </p>
     </div>
   </section>
 
-  <!-- RULES -->
-  <div class="rules-wrap">
-    <div class="rules-inner">
-      <h2 class="rules-title">홀딩 규정</h2>
+  <section class="rules-wrap two">
+    <h2 class="rules-title">홀딩 규정</h2>
+    <div>
       <ul class="rules-list">
         <li>스터디 예정일마다 이용 횟수가 자동으로 차감되며, 홀딩이 적용된 날은 차감되지 않습니다.</li>
-        <li>홀딩 신청은 <strong style="color:#fff;">본인 수업일 하루 전 오후 10시(한국시간)까지</strong> 가능합니다.</li>
+        <li>홀딩 신청은 <strong>본인 수업일 하루 전 오후 10시(한국시간)까지</strong> 가능합니다.</li>
         <li>마감이 지난 날짜는 자동으로 잠금 처리되어 선택할 수 없습니다.</li>
-        <li>🎌 <strong style="color:#fff;">공휴일은 수업이 진행되지 않으므로 수강 횟수가 차감되지 않습니다.</strong></li>
-        <li>💡 홀딩은 더박스가 제공하는 혜택입니다. 홀딩 기간에도 자리는 그대로 유지되며, 중도 환불 시에는 홀딩한 횟수도 수강 횟수에 포함해 정산됩니다.</li>
+        <li><strong>공휴일은 수업이 진행되지 않으므로 수강 횟수가 차감되지 않습니다.</strong></li>
+        <li>홀딩은 더박스가 제공하는 혜택입니다. 홀딩 기간에도 자리는 그대로 유지되며, 중도 환불 시에는 홀딩한 횟수도 수강 횟수에 포함해 정산됩니다.</li>
       </ul>
+      <!-- 빈칸 수 = 홀딩할 수 있는 횟수. 아래 '남은 홀딩 횟수'에서 쓴 만큼 줄이 그어진다 -->
       <div class="rules-tickets">
-        <div class="ticket">
-          <div class="ticket-count">16회권</div>
-          <div class="ticket-label">수강권</div>
-          <div class="ticket-hold">✅ 홀딩 4회 가능</div>
-        </div>
-        <div class="ticket">
-          <div class="ticket-count">32회권</div>
-          <div class="ticket-label">수강권</div>
-          <div class="ticket-hold">✅ 홀딩 10회 가능</div>
-        </div>
-        <div class="ticket">
-          <div class="ticket-count">48회권</div>
-          <div class="ticket-label">수강권</div>
-          <div class="ticket-hold">✅ 홀딩 20회 가능</div>
-        </div>
+        <div class="ticket"><div class="ticket-count">16회권</div><div class="ticket-label">수강권</div><i class="bx" style="--n:4" aria-hidden="true"></i><div class="ticket-hold">홀딩 4회 가능</div></div>
+        <div class="ticket"><div class="ticket-count">32회권</div><div class="ticket-label">수강권</div><i class="bx" style="--n:10" aria-hidden="true"></i><div class="ticket-hold">홀딩 10회 가능</div></div>
+        <div class="ticket"><div class="ticket-count">48회권</div><div class="ticket-label">수강권</div><i class="bx" style="--n:20" aria-hidden="true"></i><div class="ticket-hold">홀딩 20회 가능</div></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- FORM CONTAINER -->
-  <main class="form-container">
-
-    <!-- FORM -->
-    <form id="holding-form" novalidate onsubmit="submitHolding(); return false;">
+  <div class="form-container">
+    <form id="holding-form" class="form-step active" novalidate onsubmit="submitHolding(); return false;">
       <div class="step-head">
-        <div class="step-tag">홀딩 신청</div>
-        <h2 class="step-h2">신청서<span class="red"> 작성</span></h2>
+        <p class="step-tag">홀딩 신청</p>
+        <h2 class="step-h2">신청서 작성</h2>
         <p class="step-sub">반을 먼저 선택하면 신청 가능한 날짜가 자동으로 나타납니다.</p>
       </div>
 
       <div class="form-card">
-        <!-- 이름 -->
         <div class="field-group">
-          <label class="field-label" for="f-name">이름<span class="req">*</span></label>
-          <input class="field-input" id="f-name" type="text" placeholder="예 : 김하나" autocomplete="name">
+          <label class="field-label" for="f-name">이름<span class="req" aria-hidden="true">*</span></label>
+          <span class="ln"><input class="field-input" id="f-name" type="text" placeholder="예 : 김하나" autocomplete="name" aria-required="true"></span>
         </div>
 
         <!-- 스팸 방지용 숨김 필드 (사람은 비워둠) -->
@@ -407,45 +414,28 @@
 
         <hr class="form-divider">
 
-        <!-- 반 선택 -->
         <div class="field-group">
-          <label class="field-label">반<span class="req">*</span></label>
-          <div class="pill-group">
-            <div class="pill-item">
-              <input type="radio" id="cls-mw" name="class" value="월수">
-              <label for="cls-mw"><span class="pill-emoji">📅</span> 월수반</label>
-            </div>
-            <div class="pill-item">
-              <input type="radio" id="cls-tw" name="class" value="화목">
-              <label for="cls-tw"><span class="pill-emoji">📅</span> 화목반</label>
-            </div>
-            <div class="pill-item">
-              <input type="radio" id="cls-ss" name="class" value="토일">
-              <label for="cls-ss"><span class="pill-emoji">📅</span> 토일반</label>
-            </div>
+          <p class="field-label" id="q-class">반<span class="req" aria-hidden="true">*</span></p>
+          <div class="pill-group" role="radiogroup" aria-labelledby="q-class" aria-required="true">
+            <div class="pill-item"><input type="radio" id="cls-mw" name="class" value="월수"><label for="cls-mw">월수반</label></div>
+            <div class="pill-item"><input type="radio" id="cls-tw" name="class" value="화목"><label for="cls-tw">화목반</label></div>
+            <div class="pill-item"><input type="radio" id="cls-ss" name="class" value="토일"><label for="cls-ss">토일반</label></div>
           </div>
         </div>
 
         <hr class="form-divider">
 
-        <!-- 홀딩 날짜 (동적 pill) -->
         <div class="field-group">
-          <label class="field-label">홀딩 날짜<span class="req">*</span></label>
-          <div class="date-pill-group" id="date-pill-group">
+          <p class="field-label" id="q-date">홀딩 날짜<span class="req" aria-hidden="true">*</span></p>
+          <div class="date-pill-group" id="date-pill-group" role="group" aria-labelledby="q-date">
             <p class="date-placeholder">← 먼저 반을 선택해주세요</p>
           </div>
-          <p class="field-hint" id="date-hint" style="display:none">
-            🔒 회색으로 잠긴 날짜는 마감 시간(한국시간 전날 오후 10시)이 지나 신청 불가합니다.
-          </p>
+          <p class="field-hint" id="date-hint" style="display:none">회색으로 잠긴 날짜는 마감 시간(한국시간 전날 오후 10시)이 지나 신청 불가합니다.</p>
         </div>
-
-        <!-- 오류 메시지 -->
-        <div class="field-error" id="form-error" role="alert" aria-live="assertive"></div>
       </div>
 
-      <!-- 개인정보 수집·이용 동의 -->
       <details class="consent-box">
-        <summary>[필수] 개인정보 수집·이용 동의 &nbsp;(자세히 보기)</summary>
+        <summary>[필수] 개인정보 수집·이용 동의 &nbsp;<span class="more">(자세히 보기)</span></summary>
         <div class="consent-body">
           · 수집 항목: 이름, 수강 반, 홀딩 신청 날짜<br>
           · 이용 목적: 홀딩(수업 일시정지) 접수 및 처리<br>
@@ -461,27 +451,30 @@
       <!-- 남은 홀딩 횟수 (이름·반·날짜·동의가 모두 있으면 조회) -->
       <div class="quota-box" id="quota-box" aria-live="polite"></div>
 
+      <div class="field-error" id="form-error" role="alert" aria-live="assertive"></div>
       <div class="btn-row">
-        <button class="btn-submit" id="submit-btn" type="submit">홀딩 신청하기 ✓</button>
+        <button class="btn-submit btn-next" id="submit-btn" type="submit">홀딩 신청하기 ✓</button>
       </div>
     </form>
 
-    <!-- SUCCESS -->
     <div class="success-box" id="success-box">
-      <div class="success-icon">📬</div>
-      <div class="success-tag">신청 완료</div>
-      <h2 class="success-h">홀딩<br><span class="green">신청됐어요!</span></h2>
-      <p class="success-p" id="success-p">홀딩 신청이 정상 접수됐습니다.</p>
-      <a href="#" class="success-back" onclick="location.reload(); return false;">← 처음으로 돌아가기</a>
+      <div class="two">
+        <div class="stamp-at"><div class="success-tag">신청 완료</div></div>
+        <div>
+          <h2 class="success-h" tabindex="-1">홀딩<br><span class="green">신청됐어요!</span></h2>
+          <p class="success-p" id="success-p">홀딩 신청이 정상 접수됐습니다.</p>
+          <a href="#" class="success-back" onclick="location.reload(); return false;">← 처음으로 돌아가기</a>
+        </div>
+      </div>
     </div>
+  </div>
+</main>
 
-  </main><!-- /form-container -->
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">THE<span>BOX</span> 📦</div>
-    <div class="footer-info"><a href="mailto:busanthebox@gmail.com">busanthebox@gmail.com</a><br>© 2026 TheBox Korean Community Busan</div>
-  </footer>
+<footer>
+  <div class="footer-logo" lang="en"><span class="logo-the">THE</span><span class="logo-box">BOX</span></div>
+  <p class="foot-line">홀딩 신청 · <span lang="en">HOLDING REQUEST</span> · <span lang="en">TheBox Busan</span> · <span lang="en">Korean Community</span></p>
+  <div class="footer-info"><a href="mailto:busanthebox@gmail.com">busanthebox@gmail.com</a><br><span lang="en">© 2026 TheBox Korean Community Busan</span></div>
+</footer>
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYkB-65nkSf5QBBLXyRu_teUCjHNEKDO4BIC0wFdgnxnuvATRkaWja8F0cNb_WF3vy/exec';
@@ -638,7 +631,7 @@
           <span class="date-pill-month">${KO_MONTHS[d.getUTCMonth()]}</span>
           <span class="date-pill-day">${d.getUTCDate()}</span>
           <span class="date-pill-dow">${DAY_NAMES[d.getUTCDay()]}요일</span>
-          <span class="date-pill-status">${past ? '🔒 마감' : '✅ 가능'}</span>
+          <span class="date-pill-status">${past ? '마감' : '가능'}</span>
         `;
 
         if (!past) {
@@ -671,28 +664,28 @@
       const classEl = document.querySelector('input[name="class"]:checked');
 
       if (!name) {
-        errEl.textContent = '⚠️ 이름을 입력해주세요.';
+        errEl.textContent = '이름을 입력해주세요.';
         errEl.style.display = 'block';
         return;
       }
       if (!classEl) {
-        errEl.textContent = '⚠️ 반을 선택해주세요.';
+        errEl.textContent = '반을 선택해주세요.';
         errEl.style.display = 'block';
         return;
       }
       if (!selectedDate) {
-        errEl.textContent = '⚠️ 홀딩 날짜를 선택해주세요.';
+        errEl.textContent = '홀딩 날짜를 선택해주세요.';
         errEl.style.display = 'block';
         return;
       }
       if (!document.getElementById('consent-agree').checked) {
-        errEl.textContent = '⚠️ 개인정보 수집·이용에 동의해주세요.';
+        errEl.textContent = '개인정보 수집·이용에 동의해주세요.';
         errEl.style.display = 'block';
         return;
       }
       const overLimit = !!(quota && quota.known && quota.remaining <= 0);
       if (overLimit && !document.getElementById('quota-ack')?.checked) {
-        errEl.textContent = '⚠️ 홀딩 횟수를 모두 썼습니다. 크레딧 차감 안내를 확인하고 체크해주세요.';
+        errEl.textContent = '홀딩 횟수를 모두 썼습니다. 크레딧 차감 안내를 확인하고 체크해주세요.';
         errEl.style.display = 'block';
         return;
       }
@@ -706,7 +699,7 @@
       // 제출 직전 마감 재검사 (페이지 오래 열어둔 경우 대비)
       const now = new Date();
       if (isPastDeadline(selectedDate, now)) {
-        errEl.textContent = '⛔ 방금 마감 시간이 지났습니다. 날짜를 다시 선택해주세요.';
+        errEl.textContent = '방금 마감 시간이 지났습니다. 날짜를 다시 선택해주세요.';
         errEl.style.display = 'block';
         renderDatePills(classEl.value);
         return;
@@ -770,12 +763,12 @@
         if (result?.ok === false && result.needsConfirm && result.quota) {
           btn.disabled = false;
           renderQuota(result.quota);
-          errEl.textContent = '⚠️ 홀딩 횟수를 모두 썼습니다. 크레딧 차감 안내를 확인하고 체크해주세요.';
+          errEl.textContent = '홀딩 횟수를 모두 썼습니다. 크레딧 차감 안내를 확인하고 체크해주세요.';
           errEl.style.display = 'block';
           return;
         }
         if (result?.ok === false && publicErrors.has(result.error)) {
-          errEl.textContent = '⚠️ ' + result.error;
+          errEl.textContent = '' + result.error;
           errEl.style.display = 'block';
           btn.textContent = overLimit ? DEDUCT_LABEL : SUBMIT_LABEL;
           btn.disabled = false;
@@ -797,16 +790,131 @@
         document.getElementById('holding-form').style.display = 'none';
         const successBox = document.getElementById('success-box');
         successBox.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
 
       } catch (e) {
-        errEl.textContent   = '⚠️ 저장 완료를 확인하지 못했습니다. 같은 신청을 다시 확인하시거나 busanthebox@gmail.com 으로 문의해주세요.';
+        errEl.textContent   = '저장 완료를 확인하지 못했습니다. 같은 신청을 다시 확인하시거나 busanthebox@gmail.com 으로 문의해주세요.';
         errEl.style.display = 'block';
         btn.textContent     = overLimit ? DEDUCT_LABEL : SUBMIT_LABEL;
         btn.disabled        = false;
       }
     }
   </script>
-</body>
+  <script>
+/* 여기부터는 보이는 쪽만 거드는 코드다. 검사 규칙, 항목, 보내는 내용은 위의 원래 코드가 그대로 맡는다 */
+(() => {
+  const $ = i => document.getElementById(i), B = document.body, on = n => document.querySelector('input[name="' + n + '"]:checked');
+  let bad = null;
 
+  // 안내 문구를 빠진 칸 바로 아래로 옮기고, 그 칸에 표시를 하고, 그 칸으로 간다
+  function clear() {
+    if (!bad) return;
+    bad.box.classList.remove('bad');
+    bad.f.removeAttribute('aria-invalid');
+    bad.d ? bad.f.setAttribute('aria-describedby', bad.d) : bad.f.removeAttribute('aria-describedby');
+    bad.err.style.display = 'none';
+    bad = null;
+  }
+  function point(err, f, after, box) {
+    after.after(err);
+    box.classList.add('bad');
+    bad = { err, f, box, d: f.getAttribute('aria-describedby') };
+    f.setAttribute('aria-invalid', 'true');
+    f.setAttribute('aria-describedby', ((bad.d || '') + ' ' + err.id).trim());
+    const r = box.getBoundingClientRect(), e = err.getBoundingClientRect();
+    if (r.top < 90 || e.bottom > document.documentElement.clientHeight - 24) scrollBy(0, r.top - Math.max(90, (document.documentElement.clientHeight - (e.bottom - r.top)) / 2.6));
+    f.focus({ preventScroll: true });
+  }
+  // 이름표로 칸을 찾는다: 적는 칸이면 줄 아래, 고르는 칸이면 고르는 목록 아래
+  function at(err, key) {
+    const f = $(key) || on(key) || document.querySelector('input[name="' + key + '"]');
+    const k = f.closest('.consent-check,.quota-ack');
+    // '남은 횟수' 상자는 통째로 다시 그려지므로 안내는 그 안이 아니라 상자 바로 아래에 둔다
+    if (k) return point(err, f, k.closest('.quota-box') || k, k);
+    if (f.closest('.pill-group')) { const g = f.closest('.pill-group'); return point(err, f, g, f.closest('.field-group')); }
+    point(err, f, f.closest('.ln'), f.closest('.ln').parentElement);
+  }
+  const shown = e => e && e.style.display === 'block';
+  for (const t of ['input', 'change']) document.addEventListener(t, e => { if (bad && bad.box.contains(e.target)) clear(); });
+
+  // 적는 만큼 줄이 늘어난다. 화면을 돌리거나 창 폭이 바뀌어도 다시 잰다 (숨은 칸은 다시 보일 때)
+  document.querySelectorAll('textarea').forEach(t => {
+    const fit = () => { if (!t.offsetWidth) return; const y = scrollY, h = parseFloat(getComputedStyle(t).getPropertyValue('--h')), r = +t.rows; t.style.setProperty('--r', r); t.style.setProperty('--r', Math.max(r, Math.round((t.scrollHeight - 8) / h))); if (scrollY !== y) scrollTo(0, y); };
+    t.style.setProperty('--r', t.rows); t.addEventListener('input', fit);
+    let w = 0;
+    new ResizeObserver(() => { if (t.offsetWidth !== w) { w = t.offsetWidth; requestAnimationFrame(fit); } }).observe(t);
+  });
+
+  function done(p) {
+    return p.then(x => {
+      const s = $('success-box');
+      if (s.style.display === 'block' && B.dataset.step !== 'done') { B.dataset.step = 'done'; scrollTo(0, 0); s.querySelector('.success-h').focus({ preventScroll: true }); }
+      return x;
+    });
+  }
+
+  if ($('step-1')) {
+    // 상담지
+    B.dataset.step = 1;
+    const go = goStep, next = nextStep, send = submitForm, home = { 4: $('err-4').nextElementSibling };
+    goStep = n => {
+      const from = +B.dataset.step, el = $('step-' + n);
+      el.style.setProperty('--from', (n < from ? -18 : 18) + 'px');
+      B.classList.add('moved'); B.dataset.step = n; go(n);
+      const h = el.querySelector('.step-h2');
+      if (n === 1) scrollTo(0, h.getBoundingClientRect().top + scrollY - 140);
+      h.focus({ preventScroll: true });
+    };
+    const num = i => v(i).replace(/\D/g, '');
+    const first = {
+      1: () => ['s1-name', 's1-birth', 's1-contact', 's1-region'].find(i => !v(i)) || (!/^\d{10,11}$/.test(num('s1-contact')) && 's1-contact') || (num('s1-birth').length !== 8 && 's1-birth') || (!on('score') && 'score') || 's1-score-detail',
+      2: () => (!on('source') && 'source') || (!on('abroad') && 'abroad') || ($('src-other').checked && !v('s2-source-other') && 's2-source-other') || 's2-abroad-detail',
+      3: () => (!on('exp') && 'exp') || (!on('purpose') && 'purpose') || (!on('level') && 'level') || ($('pur-7').checked && !v('s3-pur-other') && 's3-pur-other') || 's3-diff-other'
+    };
+    nextStep = s => { clear(); next(s); if (shown($('err-' + s))) at($('err-' + s), first[s]()); };
+    submitForm = () => {
+      clear();
+      const e = $('err-4'), p = send();
+      const place = () => {
+        if (!shown(e)) return;
+        if (!window.programVideoComplete || !programVideoComplete()) return point(e, $('video-summary-button').getAttribute('aria-pressed') === 'true' ? $('video-summary-button') : $('video-full-button'), $('video-status'), $('program-videos'));
+        if (!$('consent-agree').checked) return at(e, 'consent-agree');
+        home[4].before(e);
+      };
+      place();
+      return done(p).then(() => bad || place());
+    };
+    const s = $('video-status');
+    // 영상을 다 보면 '끝까지 시청해주세요' 안내도 함께 거둔다
+    const mark = () => { const ok = /완료/.test(s.textContent); s.classList.toggle('ok', ok); if (ok && bad && bad.box.contains(s)) clear(); };
+    new MutationObserver(mark).observe(s, { childList: true, characterData: true, subtree: true });
+  } else {
+    // 홀딩
+    const draw = renderDatePills, send = submitHolding, row = $('form-error').nextElementSibling;
+    renderDatePills = c => {
+      draw(c);
+      // 달력처럼 요일대로 세운다
+      const days = (CLASS_DAYS[c] || []).map(d => DAY_NAMES[d] + '요일');
+      document.querySelectorAll('.date-pill').forEach(p => { p.style.gridColumn = days.indexOf(p.querySelector('.date-pill-dow').textContent.trim()) + 1; });
+    };
+    submitHolding = () => {
+      clear();
+      const e = $('form-error'), p = send();
+      const place = () => {
+        if (!shown(e)) return;
+        if (!v('f-name')) return at(e, 'f-name');
+        if (!on('class')) return at(e, 'class');
+        if (!selectedDate) { const g = $('date-pill-group'), f = g.querySelector('.date-pill:not(.past)'); return point(e, f, g, g.closest('.field-group')); }
+        if (!$('consent-agree').checked) return at(e, 'consent-agree');
+        if ($('quota-ack') && !$('quota-ack').checked) return at(e, 'quota-ack');
+        row.before(e);
+      };
+      place();
+      return done(p).then(() => bad || place());
+    };
+    document.addEventListener('click', e => { if (bad && e.target.closest('.date-pill')) clear(); });
+  }
+})();
+  </script>
+</body>
 </html>
